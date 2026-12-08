@@ -7,9 +7,9 @@ to streamline the Adapter development process.
 
 ## Dependencies
 
-- Python3 3.9.0 or later.
+- Python3 3.10.0 or later.
   Updating to the latest stable version is recommended.
-  Python 3.8 and earlier (including Python2) are not supported.
+  Python 3.9 and earlier (including Python2) are not supported.
   For instructions on installing Python, go
   to [Python's installation documentation](https://wiki.python.org/moin/BeginnersGuide/Download),
   and follow the instructions provided for your operating system.
