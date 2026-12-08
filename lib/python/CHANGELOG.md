@@ -1,6 +1,9 @@
 VMware Cloud Foundation Operations Integration SDK Library
 ----------------------------------------------
 
+## 1.2.0 (12-07-2026)
+* Minimum supported Python version is now 3.10 (`python_requires >=3.10`); Python 3.9 and earlier are no longer tested or supported
+
 ## 1.1.0 (02-03-2025)
 * Fix for `add_parent` and `add_parents`
 * Add a CertificateInfo class to avoid having to interact with json (dict) objects
