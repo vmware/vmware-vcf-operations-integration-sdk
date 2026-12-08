@@ -5,6 +5,9 @@ name: Aria Operations Integration SDK
 
 on: [pull_request]
 
+permissions:
+  contents: read
+
 jobs:
   sdk:
     name: Aria Operations Integration SDK

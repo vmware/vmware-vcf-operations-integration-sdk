@@ -144,11 +144,7 @@ def is_valid_registry(container_registry: str, **kwargs: Any) -> bool:
                 kwargs["registry_password"] = prompt("Password: ", is_password=True)
             login(**kwargs)
 
-            container_registry = (
-                container_registry
-                if container_registry.startswith("docker.io")
-                else f"docker.io/{container_registry}"
-            )
+            container_registry = _with_docker_io_host(container_registry)
 
         login(container_registry=container_registry, **kwargs)
 
@@ -156,6 +152,13 @@ def is_valid_registry(container_registry: str, **kwargs: Any) -> bool:
         return False
 
     return True
+
+
+def _with_docker_io_host(registry: str) -> str:
+    """Prefix a Docker Hub registry with docker.io unless it already has it."""
+    if registry.split("/", 1)[0] == "docker.io":
+        return registry
+    return f"docker.io/{registry}"
 
 
 def _is_docker_hub_registry_format(registry: Optional[str]) -> bool:
@@ -292,10 +295,8 @@ def validate_container_registry(
         if not is_valid_registry(str(container_registry), **kwargs):
             raise LoginError
 
-    if _is_docker_hub_registry_format(container_registry) and not str(
-        container_registry
-    ).startswith("docker.io"):
-        container_registry = f"docker.io/{container_registry}"
+    if _is_docker_hub_registry_format(container_registry):
+        container_registry = _with_docker_io_host(str(container_registry))
 
     return str(container_registry)
 
